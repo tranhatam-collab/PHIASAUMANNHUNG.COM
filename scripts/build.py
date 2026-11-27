@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_FILES = (
     "index.html", "404.html", "_headers", "robots.txt", "sitemap.xml",
     "style.css", "site.js", "favicon.svg", "og-cover.jpg", "stage.webp",
+    "hau-truong-ai.png",
 )
 
 
