@@ -1,0 +1,20 @@
+name: Machine gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  release-build:
+    name: unittest + e2e:local
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Release build tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Local HTTP E2E
+        run: python3 scripts/e2e_local.py
