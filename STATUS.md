@@ -6,9 +6,10 @@
 **Verdict:** LICH30 FULL E2E → Release (**máy only**) — cổng máy **ĐÓNG**. Live production khớp baseline `main@8fead9d`. **Không self-GO / không deploy / không đụng secrets** trong vòng LICH30.
 
 **Baseline đang chạy production:** `main@8fead9d` (`Apply approved backstage homepage design`)  
-**Pages project:** `phiasaumannhung-com-v3` (account `62d57eaa…`)  
+**Pages project (live custom domain):** `phiasaumannhung-com-v3` (account `62d57eaa…`)  
 **Production deployment:** `dcbbd05c-e324-4aad-8d63-96134a59c0c2` → `https://dcbbd05c.phiasaumannhung-com-v3.pages.dev` (aliases `phiasaumannhung.com`, `www.phiasaumannhung.com`; trigger ad_hoc, commit `8fead9d…`, 2026-11-27T15:29Z)  
-**Fallback preview (không phải production):** `fallback-4fb2015` / `4fb2015` còn public trên `*.pages.dev`
+**Fallback preview (không phải production):** `fallback-4fb2015` / `4fb2015` còn public trên `*.pages.dev`  
+**Pages project (GitHub App, legacy):** `phiasaumannhung-com` (account `f3f9…`) — domain chỉ `*.phiasaumannhung-com.pages.dev`; `production_deployments_enabled: false`; preview mọi nhánh. Push nhánh audit tạo preview `68f63cfc` (**không** đụng custom domain / v3 production).
 
 _Checked 2026-11-30T19:37–19:39Z (chỉ đọc + local):_
 
@@ -37,7 +38,6 @@ CI workflow mới (nhánh audit): `.github/workflows/machine-gate.yml` chạy c�
 
 ## Open / next (không thi công deploy ở đây)
 
-- [ ] Founder GO trước mọi baseline mới / merge vào `main` nếu merge = phát hành (RG13)
-- [ ] Khớp cấu hình Pages với README: hiện deploy ad_hoc, `build_command`/`destination_dir` trống, project tên `phiasaumannhung-com-v3` (README cũ ghi `phiasaumannhung-com`) — đã sửa docs trên nhánh audit; Founder quyết có gắn Git build `python3 scripts/build.py` → `dist` hay giữ direct upload
-- [ ] Quyết định preview `fallback-4fb2015` (giữ rollback hay gỡ alias)
-- [ ] Quan sát ACAO `*` trên edge — thu hẹp chỉ khi có yêu cầu sản phẩm / Founder
+- [ ] Founder GO trước mọi baseline mới; phát hành chỉ qua project **live** `phiasaumannhung-com-v3` (RG13)
+- [ ] Thống nhất một Pages project: live = `v3` (ad_hoc), Git App = legacy `phiasaumannhung-com` (preview-only) — gỡ hoặc khóa legacy để tránh nhầm
+- [ ] Quyết định preview `fallback-4fb2015` (giữ rollback hay gỡ alias); quan sát ACAO `*` trên edge
